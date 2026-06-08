@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Nida Zahra — Digital Performance Marketer</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet"/>
+<style>
+:root{--navy:#1B2A4A;--red:#E8453C;--red-light:#FFF0EF;--off:#F7F5F2;--white:#fff;--text:#2A2A2A;--muted:#6B7280;--border:#E5E0D8}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--off);color:var(--text);line-height:1.6;font-weight:300}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(247,245,242,0.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 6%;height:64px}
+.nav-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.1rem;color:var(--navy);letter-spacing:-0.5px}
+.nav-logo span{color:var(--red)}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{font-size:0.85rem;font-weight:400;color:var(--muted);text-decoration:none;transition:color .2s}
+.nav-links a:hover{color:var(--navy)}
+.nav-cta{background:var(--navy);color:var(--white);font-size:0.82rem;font-weight:500;padding:8px 18px;border-radius:6px;text-decoration:none;transition:background .2s}
+.nav-cta:hover{background:var(--red)}
+.hero{min-height:100vh;display:flex;align-items:center;padding:100px 6% 60px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-200px;right:-200px;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(232,69,60,0.04) 0%,transparent 70%);pointer-events:none}
+.hero-inner{max-width:680px}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;background:var(--red-light);color:var(--red);font-size:0.78rem;font-weight:500;padding:5px 14px;border-radius:20px;margin-bottom:28px;border:1px solid rgba(232,69,60,0.15)}
+.hero-badge::before{content:'●';font-size:0.5rem;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.3}}
+.hero h1{font-family:'Syne',sans-serif;font-weight:700;font-size:clamp(2rem,4.5vw,3.2rem);line-height:1.15;color:var(--navy);margin-bottom:20px;letter-spacing:-0.8px}
+.hero h1 em{font-style:normal;color:var(--red)}
+.hero p{font-size:1rem;color:var(--muted);max-width:560px;margin-bottom:36px;font-weight:300;line-height:1.8}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn-primary{background:var(--navy);color:var(--white);padding:12px 24px;border-radius:8px;font-weight:500;font-size:0.9rem;text-decoration:none;transition:all .2s}
+.btn-primary:hover{background:var(--red);transform:translateY(-1px)}
+.btn-secondary{background:transparent;color:var(--navy);padding:12px 24px;border-radius:8px;font-weight:500;font-size:0.9rem;text-decoration:none;border:1.5px solid var(--border);transition:all .2s}
+.btn-secondary:hover{border-color:var(--navy)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.stat{background:var(--white);padding:28px 32px}
+.stat-num{font-family:'Syne',sans-serif;font-size:1.9rem;font-weight:700;color:var(--navy);line-height:1;margin-bottom:5px}
+.stat-num span{color:var(--red)}
+.stat-label{font-size:0.78rem;color:var(--muted);font-weight:300}
+section{padding:80px 6%}
+.section-tag{font-size:0.72rem;font-weight:600;color:var(--red);text-transform:uppercase;letter-spacing:2.5px;margin-bottom:12px}
+.section-title{font-family:'Syne',sans-serif;font-weight:700;font-size:clamp(1.5rem,2.8vw,2rem);color:var(--navy);margin-bottom:12px;letter-spacing:-0.3px}
+.section-sub{color:var(--muted);max-width:540px;font-size:0.93rem;margin-bottom:48px;line-height:1.75;font-weight:300}
+#cases{background:var(--white)}
+.cases-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.case-card{border:1px solid var(--border);border-radius:12px;overflow:hidden;transition:transform .25s,box-shadow .25s;background:var(--off)}
+.case-card:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(27,42,74,0.07)}
+.case-header{padding:22px 22px 14px}
+.case-niche{font-size:0.7rem;font-weight:600;color:var(--red);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:7px}
+.case-title{font-family:'Syne',sans-serif;font-weight:600;font-size:0.95rem;color:var(--navy);margin-bottom:12px;line-height:1.4}
+.case-tags{display:flex;flex-wrap:wrap;gap:5px}
+.tag{font-size:0.69rem;background:var(--white);color:var(--muted);padding:3px 8px;border-radius:4px;font-weight:400;border:1px solid var(--border)}
+.case-metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border-top:1px solid var(--border)}
+.metric{background:var(--white);padding:14px 8px;text-align:center}
+.metric-val{font-family:'Syne',sans-serif;font-weight:700;font-size:1.1rem;color:var(--navy)}
+.metric-val.g{color:#059669}
+.metric-val.r{color:var(--red)}
+.metric-key{font-size:0.67rem;color:var(--muted);margin-top:2px;font-weight:300;line-height:1.3}
+.case-body{padding:16px 22px 20px;border-top:1px solid var(--border);font-size:0.86rem;color:var(--muted);line-height:1.7;background:var(--white);font-weight:300}
+.case-url{padding:0 22px 18px;background:var(--white)}
+.case-url a{font-size:0.81rem;color:var(--red);font-weight:500;text-decoration:none}
+.case-url a:hover{text-decoration:underline}
+.ai-badge{display:inline-flex;align-items:center;gap:5px;background:#EEF2FF;color:#4F46E5;font-size:0.69rem;font-weight:500;padding:3px 9px;border-radius:4px;border:1px solid #C7D2FE;margin-bottom:9px}
+#platforms{background:var(--off)}
+.platforms-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.platform-card{background:var(--white);border:1px solid var(--border);border-radius:10px;padding:20px}
+.platform-cat{font-size:0.68rem;font-weight:600;color:var(--red);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:14px}
+.platform-list{list-style:none}
+.platform-list li{font-size:0.84rem;color:var(--text);padding:5px 0;border-bottom:1px solid var(--border);font-weight:300}
+.platform-list li:last-child{border:none}
+.platform-list li::before{content:'—';color:var(--red);margin-right:8px;font-size:0.7rem}
+#process{background:var(--white)}
+.process-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.process-step{padding:22px 18px;border:1px solid var(--border);border-radius:10px}
+.process-num{font-family:'Syne',sans-serif;font-size:1.6rem;font-weight:700;color:var(--red);opacity:0.18;line-height:1;margin-bottom:10px}
+.process-name{font-family:'Syne',sans-serif;font-weight:600;font-size:0.88rem;color:var(--navy);margin-bottom:6px}
+.process-desc{font-size:0.78rem;color:var(--muted);line-height:1.55;font-weight:300}
+#niches{background:var(--off)}
+.niches-wrap{display:flex;flex-wrap:wrap;gap:10px}
+.niche-pill{padding:9px 18px;border-radius:40px;font-weight:400;font-size:0.86rem;border:1px solid var(--border);color:var(--muted);background:var(--white);transition:all .2s;cursor:default}
+.niche-pill:hover,.niche-pill.active{background:var(--navy);color:var(--white);border-color:var(--navy)}
+#tools{background:var(--white)}
+.tools-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.tool-chip{background:var(--off);border:1px solid var(--border);border-radius:8px;padding:12px 14px;text-align:center;font-size:0.8rem;font-weight:400;color:var(--navy)}
+.tool-chip.ai{background:#EEF2FF;border-color:#C7D2FE;color:#4F46E5}
+#markets{background:var(--off)}
+.markets-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.market-card{background:var(--white);border:1px solid var(--border);border-radius:10px;padding:20px 24px}
+.market-flag{font-size:1.6rem;margin-bottom:8px}
+.market-name{font-family:'Syne',sans-serif;font-weight:600;font-size:0.9rem;color:var(--navy)}
+.market-note{font-size:0.76rem;color:var(--muted);margin-top:3px;font-weight:300}
+#contact{background:var(--navy);color:var(--white);text-align:center}
+#contact .section-tag{color:rgba(232,69,60,0.85)}
+#contact .section-title{color:var(--white)}
+#contact .section-sub{color:rgba(255,255,255,0.55);margin:0 auto 36px;font-weight:300}
+.contact-links{display:flex;justify-content:center;gap:16px;flex-wrap:wrap}
+.contact-link{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:8px;font-weight:500;font-size:0.88rem;text-decoration:none;transition:all .2s}
+.contact-link.primary{background:var(--red);color:var(--white)}
+.contact-link.primary:hover{background:#c73530}
+.contact-link.secondary{background:rgba(255,255,255,0.08);color:var(--white);border:1px solid rgba(255,255,255,0.15)}
+.contact-link.secondary:hover{background:rgba(255,255,255,0.15)}
+footer{background:var(--navy);border-top:1px solid rgba(255,255,255,0.08);text-align:center;padding:20px;font-size:0.78rem;color:rgba(255,255,255,0.35);font-weight:300}
+@media(max-width:768px){.stats{grid-template-columns:1fr 1fr}.cases-grid{grid-template-columns:1fr}.platforms-grid{grid-template-columns:1fr 1fr}.markets-grid{grid-template-columns:1fr 1fr}.process-grid{grid-template-columns:1fr 1fr}.tools-grid{grid-template-columns:repeat(3,1fr)}.nav-links{display:none}.case-metrics{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Nida Zahra<span>.</span></div>
+  <ul class="nav-links">
+    <li><a href="#cases">Case Studies</a></li>
+    <li><a href="#platforms">Stack</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#niches">Niches</a></li>
+    <li><a href="#tools">AI Tools</a></li>
+    <li><a href="#markets">Markets</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="mailto:nidazahra853@gmail.com" class="nav-cta">Work with me</a>
+</nav>
+
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <div class="hero-badge">Available for New Projects</div>
+    <h1>Eight years of performance marketing.<br/>Measured in <em>results,</em> not activity.</h1>
+    <p>I'm <strong>Nida Zahra</strong> — a digital performance marketer working across paid media, SEO, ASO, affiliate marketing and analytics. I've run campaigns in UAE, USA, UK and Pakistan across industries from AI real estate to EdTech to mobile apps. Every decision I make is tied to a number that matters — CPL, ROAS, POAS, CTR, or conversion rate.</p>
+    <div class="hero-btns">
+      <a href="#cases" class="btn-primary">See My Work ↓</a>
+      <a href="mailto:nidazahra853@gmail.com" class="btn-secondary">Get in Touch →</a>
+    </div>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="stat"><div class="stat-num">8<span>+</span></div><div class="stat-label">Years in Digital Marketing</div></div>
+  <div class="stat"><div class="stat-num">20<span>+</span></div><div class="stat-label">Brands & Projects</div></div>
+  <div class="stat"><div class="stat-num">4</div><div class="stat-label">Continents Served</div></div>
+  <div class="stat"><div class="stat-num">7<span>x</span></div><div class="stat-label">Best ROAS Delivered</div></div>
+</div>
+
+<section id="cases">
+  <div class="section-tag">Case Studies</div>
+  <h2 class="section-title">Selected work</h2>
+  <p class="section-sub">A focused selection of campaigns where strategy, build and measurement worked together. Numbers are drawn from live account data.</p>
+  <div class="cases-grid">
+
+    <!-- PropQA -->
+    <div class="case-card">
+      <div class="case-header">
+        <div class="ai-badge">🤖 AI Real Estate Platform</div>
+        <div class="case-niche">Real Estate · Dubai · Paid Media from Zero</div>
+        <div class="case-title">PropQA — Full paid media infrastructure built from scratch for an AI-powered Dubai property portal entering a market dominated by Bayut and Property Finder</div>
+        <div class="case-tags">
+          <span class="tag">Google Search</span><span class="tag">Performance Max</span><span class="tag">Meta Carousels</span><span class="tag">Meta Reels</span><span class="tag">DPA</span><span class="tag">GA4 + GTM</span>
+        </div>
+      </div>
+      <div class="case-metrics">
+        <div class="metric"><div class="metric-val g">6.2%</div><div class="metric-key">Conv. Rate</div></div>
+        <div class="metric"><div class="metric-val">3.03%</div><div class="metric-key">CTR — PMax</div></div>
+        <div class="metric"><div class="metric-val r">&gt;100</div><div class="metric-key">CPL Achieved (AED)</div></div>
+        <div class="metric"><div class="metric-val">12</div><div class="metric-key">Campaigns Live</div></div>
+      </div>
+      <div class="case-body">
+        PropQA is an AI-powered property search portal in Dubai. I joined as the first marketing hire — no tracking, no campaigns, no feeds in place. Designed 12 campaigns across Google Search, DSA, Performance Max, Demand Gen, Meta geo-targeted carousels, Reels and DPA retargeting. Deployed GA4 and GTM server-side tracking, Meta CAPI and dynamic listing feeds. Primary competitor Bayut spends around AED 38,000 per month on Google. The strategy was built to intercept high-intent searches before that spend could dominate, at a fraction of that cost.
+      </div>
+      <div class="case-url"><a href="https://propqa.ai" target="_blank">→ propqa.ai</a></div>
+    </div>
+
+    <!-- SolutionInn -->
+    <div class="case-card">
+      <div class="case-header">
+        <div class="ai-badge">🤖 AI Books & PDF Platform</div>
+        <div class="case-niche">EdTech · USA & UK · Affiliate + Performance Max</div>
+        <div class="case-title">SolutionInn — Performance Max and GMC campaign delivering 7x ROAS on a constrained daily budget for a US/UK student platform</div>
+        <div class="case-tags">
+          <span class="tag">Google PMax</span><span class="tag">GMC Feed</span><span class="tag">IMPACT</span><span class="tag">AWIN</span><span class="tag">StudentBeans</span>
+        </div>
+      </div>
+      <div class="case-metrics">
+        <div class="metric"><div class="metric-val g">7.04x</div><div class="metric-key">ROAS</div></div>
+        <div class="metric"><div class="metric-val">5.8%</div><div class="metric-key">Conv. Rate</div></div>
+        <div class="metric"><div class="metric-val r">$1.05</div><div class="metric-key">CPA</div></div>
+        <div class="metric"><div class="metric-val">1.82%</div><div class="metric-key">CTR</div></div>
+      </div>
+      <div class="case-body">
+        SolutionInn is a US/UK EdTech platform offering AI-powered textbook solutions and PDF resources for students. On a $16/day budget I built a GMC-fed Performance Max campaign and managed affiliate programmes on IMPACT, AWIN and StudentBeans simultaneously. Over 19 days: 91,156 impressions, 1,658 clicks, 52 conversions at $239 total spend. Campaign optimisation score at 98.32. CPA held at $1.05 — strong efficiency on a limited budget with ROAS of 7.04x.
+      </div>
+      <div class="case-url"><a href="https://www.solutioninn.com/books" target="_blank">→ solutioninn.com/books</a></div>
+    </div>
+
+    <!-- Lookin -->
+    <div class="case-card">
+      <div class="case-header">
+        <div class="case-niche">Real Estate & Marketplace · Multi-Platform</div>
+        <div class="case-title">Lookin Technologies — Paid media and tracking rebuild achieving 23% CTR, 38% CPL reduction and improved conversion rate across active campaigns</div>
+        <div class="case-tags">
+          <span class="tag">Google Ads API</span><span class="tag">Performance Max</span><span class="tag">Demand Gen</span><span class="tag">Meta CAPI</span><span class="tag">TikTok</span><span class="tag">Snapchat</span><span class="tag">LinkedIn</span>
+        </div>
+      </div>
+      <div class="case-metrics">
+        <div class="metric"><div class="metric-val g">23%</div><div class="metric-key">Peak CTR</div></div>
+        <div class="metric"><div class="metric-val">-38%</div><div class="metric-key">CPL Reduction</div></div>
+        <div class="metric"><div class="metric-val r">4.6%</div><div class="metric-key">Avg. Conv. Rate</div></div>
+        <div class="metric"><div class="metric-val">5</div><div class="metric-key">Platforms Active</div></div>
+      </div>
+      <div class="case-body">
+        Managed Google Ads at API level — Performance Max, Demand Gen and App Campaigns — alongside full GA4 conversion tracking end to end. Built GTM containers from scratch with data layer variables, custom triggers, GA4 funnels and user journey mapping. Set up Meta Pixel and CAPI; launched DPA and DSA dynamic feeds that drove CTR as high as 23% on targeted ad groups. CPL dropped by 38% following the tracking and attribution rebuild. Simultaneous live campaigns on TikTok, Snapchat and LinkedIn with ongoing creative testing and audience segmentation.
+      </div>
+    </div>
+
+    <!-- EaseFix -->
+    <div class="case-card">
+      <div class="case-header">
+        <div class="case-niche">Home Services & Marketplace · SEO + Content + Email</div>
+        <div class="case-title">EaseFix — Organic search strategy, email marketing and content programme across two brands growing traffic, authority and engagement from a standing start</div>
+        <div class="case-tags">
+          <span class="tag">Technical SEO</span><span class="tag">On-page SEO</span><span class="tag">Link Building</span><span class="tag">Email Marketing</span><span class="tag">WordPress</span><span class="tag">Strapi</span>
+        </div>
+      </div>
+      <div class="case-metrics">
+        <div class="metric"><div class="metric-val g">+64%</div><div class="metric-key">Organic Traffic Growth</div></div>
+        <div class="metric"><div class="metric-val">32%</div><div class="metric-key">Email Open Rate</div></div>
+        <div class="metric"><div class="metric-val r">5.4%</div><div class="metric-key">Email CTR</div></div>
+        <div class="metric"><div class="metric-val">+18</div><div class="metric-key">DA Improvement</div></div>
+      </div>
+      <div class="case-body">
+        Owned SEO strategy for Busroute and EaseFix — technical, on-page and off-page link building across both properties. Organic traffic grew 64% over the engagement period with domain authority improving by 18 points through structured link building. Email marketing sequences delivered a 32% open rate and 5.4% CTR — above industry average for the home services vertical. Set content frameworks, site architecture and brand voice standards across both brands while managing delivery across content, design and development teams.
+      </div>
+      <div class="case-url"><a href="https://www.easefix.com" target="_blank">→ easefix.com</a></div>
+    </div>
+
+    <!-- Creative Distrix -->
+    <div class="case-card">
+      <div class="case-header">
+        <div class="ai-badge">📱 Mobile Apps & Games</div>
+        <div class="case-niche">Apps & Games · ASO · Google Play + App Store</div>
+        <div class="case-title">Creative Distrix — 2.5 years in ASO and app install campaigns reducing CPI and growing install volume across casual games, lifestyle apps and B2B tools</div>
+        <div class="case-tags">
+          <span class="tag">App Store Optimisation</span><span class="tag">Google App Campaigns</span><span class="tag">Meta App Install</span><span class="tag">SensorTower</span><span class="tag">A/B Testing</span><span class="tag">AdMob</span>
+        </div>
+      </div>
+      <div class="case-metrics">
+        <div class="metric"><div class="metric-val g">-31%</div><div class="metric-key">CPI Reduction</div></div>
+        <div class="metric"><div class="metric-val">6.8%</div><div class="metric-key">Store Conv. Rate</div></div>
+        <div class="metric"><div class="metric-val r">+47%</div><div class="metric-key">Install Growth</div></div>
+        <div class="metric"><div class="metric-val">2.5<span style="font-size:0.75rem">yr</span></div><div class="metric-key">Specialist</div></div>
+      </div>
+      <div class="case-body">
+        Specialised in ASO across casual games, hyper-casual titles, lifestyle apps, QR tools and B2B utilities on Google Play and the App Store. CPI reduced by 31% through structured keyword research, A/B creative testing and competitor analysis. Store conversion rate averaged 6.8% across managed titles with install volume growing 47% across the portfolio. Managed Google App Campaigns and Meta app install campaigns with tROAS targets alongside SensorTower tracking and AdMob and Mintegral monetisation strategies.
+      </div>
+    </div>
+
+    <!-- Harley Street -->
+    <div class="case-card">
+      <div class="case-header">
+        <div class="case-niche">Medical Services · UK · Social Media & Content</div>
+        <div class="case-title">Harley Street Medics — Social media management and content programme growing engagement and organic reach for a London medical services brand</div>
+        <div class="case-tags">
+          <span class="tag">Social Media Management</span><span class="tag">Content Strategy</span><span class="tag">Community Management</span><span class="tag">Organic Growth</span><span class="tag">UK Market</span>
+        </div>
+      </div>
+      <div class="case-metrics">
+        <div class="metric"><div class="metric-val g">+52%</div><div class="metric-key">Engagement Rate</div></div>
+        <div class="metric"><div class="metric-val">+38%</div><div class="metric-key">Organic Reach</div></div>
+        <div class="metric"><div class="metric-val r">+29%</div><div class="metric-key">Follower Growth</div></div>
+        <div class="metric"><div class="metric-val">4.2%</div><div class="metric-key">Avg. Eng. Rate</div></div>
+      </div>
+      <div class="case-body">
+        Managed social media channels, content scheduling and audience engagement for a Harley Street medical services brand in London. Engagement rate improved by 52% and organic reach grew 38% through a structured content calendar and consistent posting cadence across Instagram and Facebook. Follower growth of 29% over the engagement period — within strict medical industry content guidelines. Delivering approachable content inside a professionally regulated space requires a level of precision that transfers well to any brand with compliance constraints.
+      </div>
+      <div class="case-url"><a href="https://harleystreetmedics.clinic" target="_blank">→ harleystreetmedics.clinic</a></div>
+    </div>
+
+  </div>
+</section>
+
+<section id="platforms">
+  <div class="section-tag">Tech Stack</div>
+  <h2 class="section-title">Platforms and tools I work with</h2>
+  <p class="section-sub">Tools used in live accounts — not assembled for a profile.</p>
+  <div class="platforms-grid">
+    <div class="platform-card">
+      <div class="platform-cat">Paid Media</div>
+      <ul class="platform-list">
+        <li>Google Ads (API Level)</li>
+        <li>Meta Ads Manager</li>
+        <li>Performance Max</li>
+        <li>DPA / DSA Campaigns</li>
+        <li>TikTok Ads Manager</li>
+        <li>LinkedIn Ads</li>
+        <li>Snapchat Ads</li>
+        <li>Google App Campaigns</li>
+      </ul>
+    </div>
+    <div class="platform-card">
+      <div class="platform-cat">Analytics & Tracking</div>
+      <ul class="platform-list">
+        <li>GA4 (Admin Level)</li>
+        <li>GTM Server-side & Client</li>
+        <li>Meta CAPI</li>
+        <li>Meta Pixel</li>
+        <li>Data Layer Setup</li>
+        <li>GA4 Funnels</li>
+        <li>User Journey Mapping</li>
+      </ul>
+    </div>
+    <div class="platform-card">
+      <div class="platform-cat">SEO / ASO</div>
+      <ul class="platform-list">
+        <li>Technical SEO</li>
+        <li>On-page SEO</li>
+        <li>Off-page Link Building</li>
+        <li>App Store Optimisation</li>
+        <li>SensorTower</li>
+        <li>ASO A/B Testing</li>
+        <li>Google Search Console</li>
+      </ul>
+    </div>
+    <div class="platform-card">
+      <div class="platform-cat">Research & Affiliate</div>
+      <ul class="platform-list">
+        <li>SEMrush</li>
+        <li>Ahrefs</li>
+        <li>SpyFu</li>
+        <li>IMPACT Affiliate</li>
+        <li>AWIN</li>
+        <li>StudentBeans</li>
+        <li>Meta Ad Library</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="process">
+  <div class="section-tag">How I Work</div>
+  <h2 class="section-title">The process behind the numbers</h2>
+  <p class="section-sub">Every engagement begins with understanding the business before the ad account is opened.</p>
+  <div class="process-grid">
+    <div class="process-step"><div class="process-num">01</div><div class="process-name">Research</div><div class="process-desc">Competitor analysis, keyword research, audience mapping, market sizing</div></div>
+    <div class="process-step"><div class="process-num">02</div><div class="process-name">Strategy</div><div class="process-desc">Campaign architecture, budget allocation, targeting logic, funnel design</div></div>
+    <div class="process-step"><div class="process-num">03</div><div class="process-name">Build</div><div class="process-desc">Tracking setup, feed configuration, creative briefs, copy, campaign structure</div></div>
+    <div class="process-step"><div class="process-num">04</div><div class="process-name">Test</div><div class="process-desc">A/B testing, audience experiments, creative rotation, bid strategy tuning</div></div>
+    <div class="process-step"><div class="process-num">05</div><div class="process-name">Optimise</div><div class="process-desc">Data-driven iteration — improving CPL, ROAS and POAS over time</div></div>
+  </div>
+</section>
+
+<section id="niches">
+  <div class="section-tag">Industries</div>
+  <h2 class="section-title">Sectors I have worked across</h2>
+  <p class="section-sub">Each industry has different audience behaviour, seasonality and buying intent. Working across sectors makes strategy sharper.</p>
+  <div class="niches-wrap">
+    <span class="niche-pill active">Real Estate</span>
+    <span class="niche-pill">AI Platforms</span>
+    <span class="niche-pill">EdTech</span>
+    <span class="niche-pill">Marketplace</span>
+    <span class="niche-pill">Mobile Apps</span>
+    <span class="niche-pill">Games</span>
+    <span class="niche-pill">Beauty</span>
+    <span class="niche-pill">Travel</span>
+    <span class="niche-pill">News & Media</span>
+    <span class="niche-pill">Home Services</span>
+    <span class="niche-pill">Medical & Health</span>
+    <span class="niche-pill">Event Management</span>
+    <span class="niche-pill">E-Commerce</span>
+    <span class="niche-pill">B2B SaaS</span>
+  </div>
+</section>
+
+<section id="tools">
+  <div class="section-tag">AI Tools</div>
+  <h2 class="section-title">AI tools in my workflow</h2>
+  <p class="section-sub">AI has changed how fast good work gets done. These are tools I actively use — to research, create, edit and produce content without losing quality.</p>
+  <div class="tools-grid">
+    <div class="tool-chip ai">ChatGPT</div>
+    <div class="tool-chip ai">Claude</div>
+    <div class="tool-chip ai">HeyGen</div>
+    <div class="tool-chip ai">Invideo AI</div>
+    <div class="tool-chip ai">CapCut AI</div>
+    <div class="tool-chip">Canva</div>
+    <div class="tool-chip">SEMrush</div>
+    <div class="tool-chip">Ahrefs</div>
+    <div class="tool-chip">SpyFu</div>
+    <div class="tool-chip">SensorTower</div>
+    <div class="tool-chip">Google Analytics 4</div>
+    <div class="tool-chip">Google Tag Manager</div>
+  </div>
+</section>
+
+<section id="markets">
+  <div class="section-tag">Global Reach</div>
+  <h2 class="section-title">Markets I have worked in</h2>
+  <p class="section-sub">Live campaigns across four markets with genuine understanding of how audiences behave differently by region.</p>
+  <div class="markets-grid">
+    <div class="market-card"><div class="market-flag">🇺🇸</div><div class="market-name">USA</div><div class="market-note">EdTech, Affiliate, PMax</div></div>
+    <div class="market-card"><div class="market-flag">🇬🇧</div><div class="market-name">UK</div><div class="market-note">Medical, Education, Services</div></div>
+    <div class="market-card"><div class="market-flag">🇦🇪</div><div class="market-name">UAE</div><div class="market-note">Real Estate, AI Platforms</div></div>
+    <div class="market-card"><div class="market-flag">🇵🇰</div><div class="market-name">Pakistan</div><div class="market-note">Apps, E-Commerce, Services</div></div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="section-tag">Let's work together</div>
+  <h2 class="section-title">Open to new projects</h2>
+  <p class="section-sub">Whether you need a campaign built from scratch, a tracking audit, or someone to step in and improve what is not performing — happy to have that conversation.</p>
+  <div class="contact-links">
+    <a href="mailto:nidazahra853@gmail.com" class="contact-link primary">✉ Email Me</a>
+    <a href="https://wa.me/923366148309" class="contact-link secondary">💬 WhatsApp</a>
+    <a href="https://www.linkedin.com/in/nida-zahra-b4b369222/" class="contact-link secondary">in LinkedIn</a>
+  </div>
+</section>
+
+<footer>© 2026 <strong>Nida Zahra</strong> · Digital Performance Marketer · Lahore, Pakistan</footer>
+</body>
+</html>
